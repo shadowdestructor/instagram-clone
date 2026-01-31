@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTheme } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
@@ -12,11 +13,14 @@ const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
 
 // Placeholder screens for Search, Reels, Shop
-const PlaceholderScreen = ({ name }) => (
-  <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-    <Text>{name} Screen</Text>
-  </View>
-);
+const PlaceholderScreen = ({ name }) => {
+  const { colors } = useTheme();
+  return (
+    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: colors.background }}>
+      <Text style={{ color: colors.text, fontSize: 20 }}>{name}</Text>
+    </View>
+  );
+};
 
 const SearchPlaceholder = () => {
   const { t } = useTranslation();

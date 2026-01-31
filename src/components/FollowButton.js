@@ -1,12 +1,18 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { TouchableOpacity, Text, StyleSheet } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { colors as appColors } from '../theme/colors';
 
-const FollowButton = ({ isFollowing, onPress }) => {
+const FollowButton = ({ isFollowing: initialFollowing, onPress }) => {
   const { colors } = useTheme();
   const { t } = useTranslation();
+  const [isFollowing, setIsFollowing] = useState(initialFollowing);
+
+  const handlePress = () => {
+    setIsFollowing(!isFollowing);
+    if (onPress) onPress();
+  };
 
   return (
     <TouchableOpacity
@@ -16,7 +22,7 @@ const FollowButton = ({ isFollowing, onPress }) => {
           backgroundColor: isFollowing ? colors.border : appColors.primary,
         },
       ]}
-      onPress={onPress}
+      onPress={handlePress}
     >
       <Text
         style={[

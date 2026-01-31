@@ -1,6 +1,7 @@
 import React from 'react';
 import { useColorScheme } from 'react-native';
 import { Provider } from 'react-redux';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { NavigationContainer, NavigationIndependentTree } from '@react-navigation/native';
 import { store } from './state/store';
 import AppNavigator from './navigation/AppNavigator';
@@ -13,11 +14,13 @@ const App = () => {
 
   return (
     <Provider store={store}>
-      <NavigationIndependentTree>
+      <SafeAreaProvider>
+        <NavigationIndependentTree>
         <NavigationContainer theme={scheme === 'dark' ? darkTheme : lightTheme}>
           <AppNavigator />
         </NavigationContainer>
-      </NavigationIndependentTree>
+        </NavigationIndependentTree>
+      </SafeAreaProvider>
     </Provider>
   );
 };

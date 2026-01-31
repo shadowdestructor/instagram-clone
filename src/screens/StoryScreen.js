@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import { View, StyleSheet, Image, Dimensions, SafeAreaView } from 'react-native';
+import { View, StyleSheet, Image, Dimensions } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import StoryViewer from '../components/StoryViewer';
 import StoryControls from '../components/StoryControls';
 
@@ -29,7 +30,7 @@ const StoryScreen = ({ route, navigation }) => {
       <StoryControls
         username={story.username}
         avatar={story.avatar}
-        onBlur={() => navigation.goBack()}
+        onClose={() => navigation.goBack()}
       />
     </View>
   );

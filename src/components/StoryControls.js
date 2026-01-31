@@ -1,29 +1,32 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-const StoryControls = ({ username, avatar, onBlur }) => {
+const StoryControls = ({ username, avatar, onClose }) => {
+  const insets = useSafeAreaInsets();
+
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { paddingTop: insets.top || 40, paddingBottom: insets.bottom || 20 }]}>
       <View style={styles.header}>
         <View style={styles.userInfo}>
           <Image source={{ uri: avatar }} style={styles.avatar} />
           <Text style={styles.username}>{username}</Text>
           <Text style={styles.time}>2h</Text>
         </View>
-        <TouchableOpacity onPress={onBlur}>
+        <TouchableOpacity onPress={onClose}>
           <Ionicons name="close" size={30} color="white" />
         </TouchableOpacity>
       </View>
 
       <View style={styles.footer}>
-        <TouchableOpacity style={styles.replyInput}>
+          <TouchableOpacity style={styles.replyInput} onPress={() => alert('Reply')}>
           <Text style={styles.replyText}>Send message</Text>
         </TouchableOpacity>
-        <TouchableOpacity>
+          <TouchableOpacity onPress={() => alert('Like story')}>
           <Ionicons name="heart-outline" size={26} color="white" />
         </TouchableOpacity>
-        <TouchableOpacity>
+          <TouchableOpacity onPress={() => alert('Share story')}>
           <Ionicons name="paper-plane-outline" size={26} color="white" />
         </TouchableOpacity>
       </View>
@@ -34,8 +37,6 @@ const StoryControls = ({ username, avatar, onBlur }) => {
 const styles = StyleSheet.create({
   container: {
     ...StyleSheet.absoluteFillObject,
-    paddingTop: 40,
-    paddingBottom: 20,
     justifyContent: 'space-between',
   },
   header: {

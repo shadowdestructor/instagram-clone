@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, TouchableOpacity, StyleSheet, SafeAreaView } from 'react-native';
+import { View, TouchableOpacity, StyleSheet } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@react-navigation/native';
 import Avatar from './Avatar';
@@ -10,7 +11,7 @@ const BottomNavbar = ({ state, descriptors, navigation }) => {
   const { currentUser } = useSelector((state) => state.user);
 
   return (
-    <SafeAreaView style={{ backgroundColor: colors.background }}>
+    <SafeAreaView style={{ backgroundColor: colors.background }} edges={['bottom']}>
       <View style={[styles.container, { borderTopColor: colors.border, backgroundColor: colors.background }]}>
         {state.routes.map((route, index) => {
           const { options } = descriptors[route.key];
@@ -25,6 +26,9 @@ const BottomNavbar = ({ state, descriptors, navigation }) => {
 
             if (!isFocused && !event.defaultPrevented) {
               navigation.navigate(route.name);
+            } else if (isFocused && route.name === 'Home') {
+              // Optional: scroll to top if home is already focused
+              navigation.emit({ type: 'tabPress', target: route.key });
             }
           };
 
@@ -45,6 +49,8 @@ const BottomNavbar = ({ state, descriptors, navigation }) => {
                 key={route.key}
                 onPress={onPress}
                 style={styles.tabItem}
+                accessibilityLabel="Profile Tab"
+                testID="ProfileTab"
               >
                 <View style={[
                   styles.avatarBorder,
@@ -61,6 +67,8 @@ const BottomNavbar = ({ state, descriptors, navigation }) => {
               key={route.key}
               onPress={onPress}
               style={styles.tabItem}
+              accessibilityLabel={`${route.name} Tab`}
+              testID={`${route.name}Tab`}
             >
               <Ionicons name={iconName} size={28} color={colors.text} />
             </TouchableOpacity>

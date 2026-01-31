@@ -9,7 +9,12 @@ const StoryBubble = ({ username, avatar, isUser, onPress }) => {
   const { t } = useTranslation();
 
   return (
-    <TouchableOpacity style={styles.container} onPress={onPress}>
+    <TouchableOpacity
+      style={styles.container}
+      onPress={onPress}
+      onLongPress={() => alert(`Story options for ${username}`)}
+      testID={`StoryBubble_${username}`}
+    >
       <Avatar size={60} source={avatar} hasStory={!isUser} isUser={isUser} />
       <Text
         numberOfLines={1}

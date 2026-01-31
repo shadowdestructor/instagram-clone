@@ -1,0 +1,24 @@
+{
+  "feed": {
+    "title": "Instagram",
+    "stories": "Stories",
+    "yourStory": "Your Story",
+    "likes": "likes",
+    "viewComments": "View all comments"
+  },
+  "profile": {
+    "posts": "Posts",
+    "followers": "Followers",
+    "following": "Following",
+    "editProfile": "Edit Profile",
+    "follow": "Follow",
+    "following_btn": "Following"
+  },
+  "tabs": {
+    "home": "Home",
+    "search": "Search",
+    "reels": "Reels",
+    "shop": "Shop",
+    "profile": "Profile"
+  }
+}

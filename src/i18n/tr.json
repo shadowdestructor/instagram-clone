@@ -1,0 +1,24 @@
+{
+  "feed": {
+    "title": "Instagram",
+    "stories": "Hikayeler",
+    "yourStory": "Hikayen",
+    "likes": "beğeni",
+    "viewComments": "Tüm yorumları gör"
+  },
+  "profile": {
+    "posts": "Gönderi",
+    "followers": "Takipçi",
+    "following": "Takip",
+    "editProfile": "Profili Düzenle",
+    "follow": "Takip Et",
+    "following_btn": "Takip Ediliyor"
+  },
+  "tabs": {
+    "home": "Ana Sayfa",
+    "search": "Ara",
+    "reels": "Reels",
+    "shop": "Mağaza",
+    "profile": "Profil"
+  }
+}

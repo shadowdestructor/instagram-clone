@@ -1,4 +1,4 @@
-import { colors } from './colors';
+import { colors } from "./colors";
 
 export const lightTheme = {
   dark: false,
@@ -10,5 +10,23 @@ export const lightTheme = {
     primary: colors.primary,
     card: colors.white,
     notification: colors.red,
+  },
+  fonts: {
+    regular: {
+      fontFamily: "System",
+      fontWeight: "400",
+    },
+    medium: {
+      fontFamily: "System",
+      fontWeight: "500",
+    },
+    light: {
+      fontFamily: "System",
+      fontWeight: "300",
+    },
+    thin: {
+      fontFamily: "System",
+      fontWeight: "100",
+    },
   },
 };

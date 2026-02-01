@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { View, Text, StyleSheet, FlatList, Dimensions, TouchableOpacity, Image } from 'react-native';
 import { useSelector } from 'react-redux';
+import { useNavigation } from '@react-navigation/native';
 import { Ionicons, Feather } from '@expo/vector-icons';
 import { Video } from 'expo-av';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -9,6 +10,7 @@ const { width, height } = Dimensions.get('window');
 
 const ReelItem = ({ item, isVisible }) => {
   const videoRef = useRef(null);
+  const navigation = useNavigation();
 
   return (
     <View style={[styles.reelContainer, { height: height - 49 }]}>
@@ -25,11 +27,17 @@ const ReelItem = ({ item, isVisible }) => {
       />
       <View style={styles.overlay}>
         <View style={styles.rightActions}>
-          <TouchableOpacity style={styles.actionButton}>
+          <TouchableOpacity
+            style={styles.actionButton}
+            onPress={() => navigation.navigate('UsersList', { title: 'Likes', userIds: ['1', '4'] })}
+          >
             <Ionicons name="heart-outline" size={35} color="white" />
             <Text style={styles.actionText}>{item.likes}</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.actionButton}>
+          <TouchableOpacity
+            style={styles.actionButton}
+            onPress={() => navigation.navigate('PostDetail', { postId: '1' })} // Link to a post for demo
+          >
             <Ionicons name="chatbubble-outline" size={32} color="white" />
             <Text style={styles.actionText}>{item.comments}</Text>
           </TouchableOpacity>

@@ -13,6 +13,7 @@ import PostDetailScreen from '../screens/PostDetailScreen';
 import EditProfileScreen from '../screens/EditProfileScreen';
 import DirectMessagesScreen from '../screens/DirectMessagesScreen';
 import SettingsScreen from '../screens/SettingsScreen';
+import UsersListScreen from '../screens/UsersListScreen';
 import BottomNavbar from '../components/BottomNavbar';
 
 const Tab = createBottomTabNavigator();
@@ -54,6 +55,7 @@ const AppNavigator = () => {
       <Stack.Screen name="EditProfile" component={EditProfileScreen} />
       <Stack.Screen name="DirectMessages" component={DirectMessagesScreen} />
       <Stack.Screen name="Settings" component={SettingsScreen} />
+      <Stack.Screen name="UsersList" component={UsersListScreen} />
     </Stack.Navigator>
   );
 };

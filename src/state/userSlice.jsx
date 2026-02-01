@@ -42,6 +42,16 @@ const initialState = {
       following: 150,
       bio: 'Latest tech news and reviews. 💻',
     },
+    {
+      id: '4',
+      username: 'foodie',
+      fullName: 'Food Lover',
+      avatar: 'https://i.pravatar.cc/150?u=food',
+      posts: 210,
+      followers: 8500,
+      following: 400,
+      bio: 'Eating my way through life. 🍕',
+    },
   ]
 };
 

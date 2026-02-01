@@ -72,7 +72,7 @@ const PostCard = ({ id, username, avatar, image, likes, caption, comments, isLik
 
       {/* Content */}
       <View style={styles.content}>
-        <TouchableOpacity onPress={() => alert('Likes list')}>
+        <TouchableOpacity onPress={() => navigation.navigate('UsersList', { title: 'Likes', userIds: ['1', '2', '3'] })}>
           <Text style={[styles.likes, { color: colors.text }]}>
             {likes?.toLocaleString()} {t('feed.likes')}
           </Text>

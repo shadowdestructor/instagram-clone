@@ -23,11 +23,11 @@ const ProfileScreen = ({ route }) => {
 
   const userPosts = posts.filter(p => p.username === user.username);
 
-  const renderStat = (label, count) => (
-    <View style={styles.statItem}>
+  const renderStat = (label, count, onPress) => (
+    <TouchableOpacity style={styles.statItem} onPress={onPress} disabled={!onPress}>
       <Text style={[styles.statCount, { color: colors.text }]}>{count}</Text>
       <Text style={[styles.statLabel, { color: colors.text }]}>{label}</Text>
-    </View>
+    </TouchableOpacity>
   );
 
   return (
@@ -69,8 +69,8 @@ const ProfileScreen = ({ route }) => {
           <Avatar size={80} source={user.avatar} />
           <View style={styles.statsContainer}>
             {renderStat(t('profile.posts'), user.posts || userPosts.length)}
-            {renderStat(t('profile.followers'), user.followers)}
-            {renderStat(t('profile.following'), user.following)}
+            {renderStat(t('profile.followers'), user.followers, () => navigation.navigate('UsersList', { title: t('profile.followers'), userIds: ['2', '3'] }))}
+            {renderStat(t('profile.following'), user.following, () => navigation.navigate('UsersList', { title: t('profile.following'), userIds: ['1', '2'] }))}
           </View>
         </View>
 

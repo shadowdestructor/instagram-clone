@@ -20,5 +20,15 @@
     "reels": "Reels",
     "shop": "Shop",
     "profile": "Profile"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "liked": "liked your post.",
+    "startedFollowing": "started following you.",
+    "commented": "commented: "
+  },
+  "search": {
+    "placeholder": "Search",
+    "noResults": "No results found"
   }
 }

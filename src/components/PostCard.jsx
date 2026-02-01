@@ -1,20 +1,30 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { View, Text, Image, StyleSheet, TouchableOpacity, Dimensions } from 'react-native';
-import { Ionicons, FontAwesome5, Feather } from '@expo/vector-icons';
+import { Ionicons, Feather } from '@expo/vector-icons';
 import { useTheme, useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
+import { useDispatch } from 'react-redux';
 import Avatar from './Avatar';
+import { toggleLike } from '../state/feedSlice';
 
 const { width } = Dimensions.get('window');
 
-const PostCard = ({ username, avatar, image, likes, caption, comments }) => {
+const PostCard = ({ id, username, avatar, image, likes, caption, comments, isLiked }) => {
   const { colors } = useTheme();
   const { t } = useTranslation();
   const navigation = useNavigation();
-  const [isLiked, setIsLiked] = useState(false);
+  const dispatch = useDispatch();
 
   const handleProfilePress = () => {
     navigation.navigate('Profile');
+  };
+
+  const handleLikePress = () => {
+    dispatch(toggleLike(id));
+  };
+
+  const handleCommentPress = () => {
+    navigation.navigate('PostDetail', { postId: id });
   };
 
   return (
@@ -31,14 +41,16 @@ const PostCard = ({ username, avatar, image, likes, caption, comments }) => {
       </View>
 
       {/* Image */}
-      <Image source={{ uri: image }} style={styles.postImage} />
+      <TouchableOpacity activeOpacity={0.9} onLongPress={handleLikePress}>
+        <Image source={{ uri: image }} style={styles.postImage} />
+      </TouchableOpacity>
 
       {/* Actions */}
       <View style={styles.actions}>
         <View style={styles.actionsLeft}>
           <TouchableOpacity
             style={styles.actionButton}
-            onPress={() => setIsLiked(!isLiked)}
+            onPress={handleLikePress}
           >
             <Ionicons
               name={isLiked ? "heart" : "heart-outline"}
@@ -46,7 +58,7 @@ const PostCard = ({ username, avatar, image, likes, caption, comments }) => {
               color={isLiked ? colors.notification : colors.text}
             />
           </TouchableOpacity>
-          <TouchableOpacity style={styles.actionButton} onPress={() => alert('Comment')}>
+          <TouchableOpacity style={styles.actionButton} onPress={handleCommentPress}>
             <Ionicons name="chatbubble-outline" size={24} color={colors.text} />
           </TouchableOpacity>
           <TouchableOpacity style={styles.actionButton} onPress={() => alert('Share')}>
@@ -62,7 +74,7 @@ const PostCard = ({ username, avatar, image, likes, caption, comments }) => {
       <View style={styles.content}>
         <TouchableOpacity onPress={() => alert('Likes list')}>
           <Text style={[styles.likes, { color: colors.text }]}>
-            {likes.toLocaleString()} {t('feed.likes')}
+            {likes?.toLocaleString()} {t('feed.likes')}
           </Text>
         </TouchableOpacity>
         <View style={styles.captionContainer}>
@@ -71,8 +83,8 @@ const PostCard = ({ username, avatar, image, likes, caption, comments }) => {
             <Text style={[styles.caption, { color: colors.text }]}>{caption}</Text>
           </Text>
         </View>
-        <TouchableOpacity onPress={() => alert('View comments')}>
-          <Text style={[styles.commentsCount, { color: colors.secondaryText }]}>
+        <TouchableOpacity onPress={handleCommentPress}>
+          <Text style={[styles.commentsCount, { color: colors.text + '80' }]}>
             {t('feed.viewComments')}
           </Text>
         </TouchableOpacity>

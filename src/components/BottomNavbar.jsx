@@ -14,7 +14,6 @@ const BottomNavbar = ({ state, descriptors, navigation }) => {
     <SafeAreaView style={{ backgroundColor: colors.background }} edges={['bottom']}>
       <View style={[styles.container, { borderTopColor: colors.border, backgroundColor: colors.background }]}>
         {state.routes.map((route, index) => {
-          const { options } = descriptors[route.key];
           const isFocused = state.index === index;
 
           const onPress = () => {

@@ -1,41 +1,20 @@
 import React from 'react';
-import { useTheme } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
 import FeedScreen from '../screens/FeedScreen';
 import ProfileScreen from '../screens/ProfileScreen';
 import StoryScreen from '../screens/StoryScreen';
+import SearchScreen from '../screens/SearchScreen';
+import ReelsScreen from '../screens/ReelsScreen';
+import ShopScreen from '../screens/ShopScreen';
+import NotificationsScreen from '../screens/NotificationsScreen';
+import PostDetailScreen from '../screens/PostDetailScreen';
+import EditProfileScreen from '../screens/EditProfileScreen';
 import BottomNavbar from '../components/BottomNavbar';
-import { View, Text } from 'react-native';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
-
-// Placeholder screens for Search, Reels, Shop
-const PlaceholderScreen = ({ name }) => {
-  const { colors } = useTheme();
-  return (
-    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: colors.background }}>
-      <Text style={{ color: colors.text, fontSize: 20 }}>{name}</Text>
-    </View>
-  );
-};
-
-const SearchPlaceholder = () => {
-  const { t } = useTranslation();
-  return <PlaceholderScreen name={t('tabs.search')} />;
-};
-
-const ReelsPlaceholder = () => {
-  const { t } = useTranslation();
-  return <PlaceholderScreen name={t('tabs.reels')} />;
-};
-
-const ShopPlaceholder = () => {
-  const { t } = useTranslation();
-  return <PlaceholderScreen name={t('tabs.shop')} />;
-};
 
 const TabNavigator = () => {
   const { t } = useTranslation();
@@ -48,9 +27,9 @@ const TabNavigator = () => {
       }}
     >
       <Tab.Screen name="Home" component={FeedScreen} options={{ title: t('tabs.home') }} />
-      <Tab.Screen name="Search" component={SearchPlaceholder} options={{ title: t('tabs.search') }} />
-      <Tab.Screen name="Reels" component={ReelsPlaceholder} options={{ title: t('tabs.reels') }} />
-      <Tab.Screen name="Shop" component={ShopPlaceholder} options={{ title: t('tabs.shop') }} />
+      <Tab.Screen name="Search" component={SearchScreen} options={{ title: t('tabs.search') }} />
+      <Tab.Screen name="Reels" component={ReelsScreen} options={{ title: t('tabs.reels') }} />
+      <Tab.Screen name="Shop" component={ShopScreen} options={{ title: t('tabs.shop') }} />
       <Tab.Screen name="Profile" component={ProfileScreen} options={{ title: t('tabs.profile') }} />
     </Tab.Navigator>
   );
@@ -68,6 +47,9 @@ const AppNavigator = () => {
           animation: 'fade'
         }}
       />
+      <Stack.Screen name="Notifications" component={NotificationsScreen} />
+      <Stack.Screen name="PostDetail" component={PostDetailScreen} />
+      <Stack.Screen name="EditProfile" component={EditProfileScreen} />
     </Stack.Navigator>
   );
 };

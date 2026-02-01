@@ -1,5 +1,5 @@
 import React from 'react';
-import { TouchableOpacity, Text, StyleSheet, View } from 'react-native';
+import { TouchableOpacity, Text, StyleSheet } from 'react-native';
 import Avatar from './Avatar';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';

@@ -1,21 +1,46 @@
-import React, { useRef } from 'react';
-import { View, FlatList, StyleSheet, ScrollView, Text, TouchableOpacity } from 'react-native';
+import React, { useRef, useState } from 'react';
+import { View, FlatList, StyleSheet, ScrollView, Text, TouchableOpacity, RefreshControl } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
 import { useTheme } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
 import PostCard from '../components/PostCard';
 import StoryBubble from '../components/StoryBubble';
+import { addStory } from '../state/feedSlice';
 
 const FeedScreen = ({ navigation }) => {
   const { posts, stories } = useSelector((state) => state.feed);
   const { colors } = useTheme();
   const { t } = useTranslation();
+  const dispatch = useDispatch();
   const listRef = useRef(null);
+  const [refreshing, setRefreshing] = useState(false);
+
+  const onRefresh = () => {
+    setRefreshing(true);
+    setTimeout(() => {
+      setRefreshing(false);
+    }, 2000);
+  };
 
   const scrollToTop = () => {
     listRef.current?.scrollToOffset({ offset: 0, animated: true });
+  };
+
+  const handleStoryPress = (item) => {
+    if (item.isUser) {
+      // Simulate adding a story
+      const newStory = {
+        id: Date.now().toString(),
+        username: 'new_story',
+        avatar: `https://picsum.photos/id/${Math.floor(Math.random() * 100)}/200/200`,
+      };
+      dispatch(addStory(newStory));
+      alert('Simulated: Added a new story!');
+    } else {
+      navigation.navigate('Story', { story: item });
+    }
   };
 
   const renderHeader = () => (
@@ -23,8 +48,9 @@ const FeedScreen = ({ navigation }) => {
       <TouchableOpacity onPress={scrollToTop}>
         <Text style={[styles.logo, { color: colors.text }]}>{t('feed.title')}</Text>
       </TouchableOpacity>
+      <View style={{ flex: 1 }} />
       <View style={styles.headerIcons}>
-        <TouchableOpacity style={styles.iconButton} onPress={() => alert('Activity')}>
+        <TouchableOpacity style={styles.iconButton} onPress={() => navigation.navigate('Notifications')}>
           <Ionicons name="heart-outline" size={26} color={colors.text} />
         </TouchableOpacity>
         <TouchableOpacity style={styles.iconButton} onPress={() => alert('Direct Messages')}>
@@ -46,7 +72,7 @@ const FeedScreen = ({ navigation }) => {
           username={item.username}
           avatar={item.avatar}
           isUser={item.isUser}
-          onPress={() => navigation.navigate('Story', { story: item })}
+          onPress={() => handleStoryPress(item)}
         />
       ))}
     </ScrollView>
@@ -62,15 +88,20 @@ const FeedScreen = ({ navigation }) => {
         ListHeaderComponent={renderStories}
         renderItem={({ item }) => (
           <PostCard
+            id={item.id}
             username={item.username}
             avatar={item.avatar}
             image={item.image}
             likes={item.likes}
             caption={item.caption}
-            comments={item.comments}
+            comments={item.comments.length}
+            isLiked={item.isLiked}
           />
         )}
         showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.text} />
+        }
       />
     </SafeAreaView>
   );

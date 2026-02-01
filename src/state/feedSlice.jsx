@@ -8,8 +8,12 @@ const initialState = {
       avatar: 'https://i.pravatar.cc/150?u=jules',
       image: 'https://picsum.photos/id/10/800/800',
       likes: 1234,
+      isLiked: false,
       caption: 'Building an Instagram clone with React Native! 🚀 #coding #reactnative',
-      comments: 42,
+      comments: [
+        { id: 'c1', username: 'traveler', text: 'Looks amazing!' },
+        { id: 'c2', username: 'tech_guru', text: 'Great work! 🔥' },
+      ],
     },
     {
       id: '2',
@@ -17,8 +21,11 @@ const initialState = {
       avatar: 'https://i.pravatar.cc/150?u=traveler',
       image: 'https://picsum.photos/id/20/800/800',
       likes: 567,
+      isLiked: true,
       caption: 'Beautiful sunset at the beach. 🌅 #nature #travel',
-      comments: 12,
+      comments: [
+        { id: 'c3', username: 'foodie', text: 'I wish I was there!' },
+      ],
     },
   ],
   stories: [
@@ -34,12 +41,33 @@ const feedSlice = createSlice({
   name: 'feed',
   initialState,
   reducers: {
-    likePost: (state, action) => {
+    toggleLike: (state, action) => {
       const post = state.posts.find(p => p.id === action.payload);
-      if (post) post.likes += 1;
+      if (post) {
+        if (post.isLiked) {
+          post.likes -= 1;
+          post.isLiked = false;
+        } else {
+          post.likes += 1;
+          post.isLiked = true;
+        }
+      }
     },
+    addComment: (state, action) => {
+      const { postId, comment } = action.payload;
+      const post = state.posts.find(p => p.id === postId);
+      if (post) {
+        post.comments.push({
+          id: Date.now().toString(),
+          ...comment
+        });
+      }
+    },
+    addStory: (state, action) => {
+      state.stories.push(action.payload);
+    }
   },
 });
 
-export const { likePost } = feedSlice.actions;
+export const { toggleLike, addComment, addStory } = feedSlice.actions;
 export default feedSlice.reducer;

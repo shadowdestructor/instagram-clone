@@ -20,5 +20,15 @@
     "reels": "Reels",
     "shop": "Mağaza",
     "profile": "Profil"
+  },
+  "notifications": {
+    "title": "Bildirimler",
+    "liked": "gönderini beğendi.",
+    "startedFollowing": "seni takip etmeye başladı.",
+    "commented": "yorum yaptı: "
+  },
+  "search": {
+    "placeholder": "Ara",
+    "noResults": "Sonuç bulunamadı"
   }
 }

@@ -2,20 +2,26 @@ import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Image, Dimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useSelector } from 'react-redux';
-import { useTheme } from '@react-navigation/native';
+import { useTheme, useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import i18n from '../i18n';
 import { Ionicons, Feather } from '@expo/vector-icons';
 import Avatar from '../components/Avatar';
-import FollowButton from '../components/FollowButton';
 
 const { width } = Dimensions.get('window');
 
-const ProfileScreen = () => {
-  const { currentUser } = useSelector((state) => state.user);
+const ProfileScreen = ({ route }) => {
+  const { userId } = route.params || {};
+  const { currentUser, users } = useSelector((state) => state.user);
   const { posts } = useSelector((state) => state.feed);
   const { colors } = useTheme();
   const { t } = useTranslation();
+  const navigation = useNavigation();
+
+  const user = userId ? users.find(u => u.id === userId) || currentUser : currentUser;
+  const isCurrentUser = user.id === currentUser.id;
+
+  const userPosts = posts.filter(p => p.username === user.username);
 
   const renderStat = (label, count) => (
     <View style={styles.statItem}>
@@ -29,70 +35,90 @@ const ProfileScreen = () => {
       {/* Header */}
       <View style={styles.header}>
         <View style={styles.headerLeft}>
-          <Text style={[styles.username, { color: colors.text }]}>{currentUser.username}</Text>
+          {!isCurrentUser && (
+            <TouchableOpacity onPress={() => navigation.goBack()} style={{ marginRight: 15 }}>
+              <Ionicons name="arrow-back" size={24} color={colors.text} />
+            </TouchableOpacity>
+          )}
+          <Text style={[styles.username, { color: colors.text }]}>{user.username}</Text>
           <Ionicons name="chevron-down" size={16} color={colors.text} />
         </View>
         <View style={styles.headerRight}>
-          <TouchableOpacity
-            style={styles.headerIcon}
-            onPress={() => i18n.changeLanguage(i18n.language === 'en' ? 'tr' : 'en')}
-          >
-            <Ionicons name="language" size={24} color={colors.text} />
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.headerIcon} onPress={() => alert('Add post')}>
-            <Feather name="plus-square" size={24} color={colors.text} />
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.headerIcon} onPress={() => alert('Menu')}>
-            <Ionicons name="menu-outline" size={30} color={colors.text} />
-          </TouchableOpacity>
+          {isCurrentUser && (
+            <>
+              <TouchableOpacity
+                style={styles.headerIcon}
+                onPress={() => i18n.changeLanguage(i18n.language === 'en' ? 'tr' : 'en')}
+              >
+                <Ionicons name="language" size={24} color={colors.text} />
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.headerIcon} onPress={() => alert('Add post')}>
+                <Feather name="plus-square" size={24} color={colors.text} />
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.headerIcon} onPress={() => alert('Menu')}>
+                <Ionicons name="menu-outline" size={30} color={colors.text} />
+              </TouchableOpacity>
+            </>
+          )}
         </View>
       </View>
 
       <ScrollView showsVerticalScrollIndicator={false}>
         {/* Profile Info */}
         <View style={styles.profileInfo}>
-          <Avatar size={80} source={currentUser.avatar} />
+          <Avatar size={80} source={user.avatar} />
           <View style={styles.statsContainer}>
-            {renderStat(t('profile.posts'), currentUser.posts)}
-            {renderStat(t('profile.followers'), currentUser.followers)}
-            {renderStat(t('profile.following'), currentUser.following)}
+            {renderStat(t('profile.posts'), user.posts || userPosts.length)}
+            {renderStat(t('profile.followers'), user.followers)}
+            {renderStat(t('profile.following'), user.following)}
           </View>
         </View>
 
         <View style={styles.bioContainer}>
-          <Text style={[styles.fullName, { color: colors.text }]}>{currentUser.fullName}</Text>
-          <Text style={[styles.bio, { color: colors.text }]}>{currentUser.bio}</Text>
+          <Text style={[styles.fullName, { color: colors.text }]}>{user.fullName}</Text>
+          <Text style={[styles.bio, { color: colors.text }]}>{user.bio}</Text>
         </View>
 
         {/* Buttons */}
         <View style={styles.buttonsContainer}>
-          <TouchableOpacity
-            style={[styles.editButton, { backgroundColor: colors.border }]}
-            onPress={() => alert('Edit Profile')}
-          >
-            <Text style={[styles.buttonText, { color: colors.text }]}>{t('profile.editProfile')}</Text>
-          </TouchableOpacity>
-          <FollowButton isFollowing={true} />
+          {isCurrentUser ? (
+            <TouchableOpacity
+              style={[styles.editButton, { backgroundColor: colors.border }]}
+              onPress={() => navigation.navigate('EditProfile')}
+            >
+              <Text style={[styles.buttonText, { color: colors.text }]}>{t('profile.editProfile')}</Text>
+            </TouchableOpacity>
+          ) : (
+            <>
+              <TouchableOpacity style={[styles.editButton, { backgroundColor: colors.primary }]}>
+                <Text style={[styles.buttonText, { color: 'white' }]}>{t('profile.follow')}</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={[styles.editButton, { backgroundColor: colors.border }]}>
+                <Text style={[styles.buttonText, { color: colors.text }]}>Message</Text>
+              </TouchableOpacity>
+            </>
+          )}
         </View>
 
         {/* Post Grid */}
         <View style={styles.gridContainer}>
-          {posts.map((post) => (
+          {userPosts.map((post) => (
             <TouchableOpacity
               key={post.id}
               style={styles.gridItem}
-              onPress={() => alert('Post clicked')}
+              onPress={() => navigation.navigate('PostDetail', { postId: post.id })}
             >
               <Image source={{ uri: post.image }} style={styles.gridImage} />
             </TouchableOpacity>
           ))}
           {/* Dummy placeholders for grid */}
-          {[...Array(9)].map((_, i) => (
+          {[...Array(6)].map((_, i) => (
             <TouchableOpacity
               key={`dummy-${i}`}
               style={[styles.gridItem, { backgroundColor: colors.border }]}
-              onPress={() => alert('Empty slot')}
-            />
+            >
+               <Image source={{ uri: `https://picsum.photos/id/${i+50}/400/400` }} style={styles.gridImage} />
+            </TouchableOpacity>
           ))}
         </View>
       </ScrollView>

@@ -55,7 +55,7 @@ const ProfileScreen = ({ route }) => {
               <TouchableOpacity style={styles.headerIcon} onPress={() => alert('Add post')}>
                 <Feather name="plus-square" size={24} color={colors.text} />
               </TouchableOpacity>
-              <TouchableOpacity style={styles.headerIcon} onPress={() => alert('Menu')}>
+              <TouchableOpacity style={styles.headerIcon} onPress={() => navigation.navigate('Settings')}>
                 <Ionicons name="menu-outline" size={30} color={colors.text} />
               </TouchableOpacity>
             </>

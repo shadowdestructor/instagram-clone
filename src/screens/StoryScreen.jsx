@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { View, StyleSheet, Image, Dimensions, TextInput, TouchableOpacity, KeyboardAvoidingView, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useSelector } from 'react-redux';
 import StoryViewer from '../components/StoryViewer';
 import StoryControls from '../components/StoryControls';
 
@@ -8,16 +9,23 @@ const { width, height } = Dimensions.get('window');
 
 const StoryScreen = ({ route, navigation }) => {
   const { story } = route.params;
+  const { stories } = useSelector((state) => state.feed);
   const [reply, setReply] = useState('');
 
   useEffect(() => {
+    const currentIndex = stories.findIndex(s => s.id === story.id);
     const timer = setTimeout(() => {
       if (!reply) {
-        navigation.goBack();
+        if (currentIndex < stories.length - 1) {
+          // Navigate to the next story
+          navigation.replace('Story', { story: stories[currentIndex + 1] });
+        } else {
+          navigation.goBack();
+        }
       }
     }, 5000);
     return () => clearTimeout(timer);
-  }, [reply, navigation]);
+  }, [reply, navigation, story.id, stories]);
 
   const handleSendReply = () => {
     alert(`Reply sent: ${reply}`);

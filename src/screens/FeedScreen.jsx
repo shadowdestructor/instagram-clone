@@ -53,7 +53,7 @@ const FeedScreen = ({ navigation }) => {
         <TouchableOpacity style={styles.iconButton} onPress={() => navigation.navigate('Notifications')}>
           <Ionicons name="heart-outline" size={26} color={colors.text} />
         </TouchableOpacity>
-        <TouchableOpacity style={styles.iconButton} onPress={() => alert('Direct Messages')}>
+        <TouchableOpacity style={styles.iconButton} onPress={() => navigation.navigate('DirectMessages')}>
           <Ionicons name="chatbubble-ellipses-outline" size={26} color={colors.text} />
         </TouchableOpacity>
       </View>
